@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Cars{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Cars List</h2>
+  <div class="d-flex gap-2">
+    <a href="/cars/new" class="btn btn-success">Add Car</a>
+    <a href="/cars/search" class="btn btn-primary">Search</a>
+  </div>
+</div>
+
+<table class="table table-striped table-bordered bg-white align-middle">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Year</th>
+      <th style="width: 180px;">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for car in cars %}
+    <tr>
+      <td>{{ car.id }}</td>
+      <td>{{ car.name }}</td>
+      <td>{{ car.year }}</td>
+      <td>
+        <div class="d-flex gap-2">
+
+          <a href="/cars/{{ car.id }}/edit"
+             class="btn btn-sm btn-outline-primary">
+            Edit
+          </a>
+
+          <form method="POST"
+                action="/cars/{{ car.id }}/delete"
+                onsubmit="return confirm('Delete this car?');">
+            <button type="submit"
+                    class="btn btn-sm btn-outline-danger">
+              Delete
+            </button>
+          </form>
+
+        </div>
+      </td>
+    </tr>
+  {% else %}
+    <tr>
+      <td colspan="4" class="text-center">No cars yet</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

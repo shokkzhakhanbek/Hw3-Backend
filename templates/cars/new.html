@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Add Car{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Add New Car</h2>
+
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<form method="POST" action="/cars/new" class="card p-4 bg-white shadow-sm">
+
+  <div class="mb-3">
+    <label class="form-label">Car Name</label>
+    <input type="text" name="name" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Year</label>
+    <input type="number" name="year" class="form-control" required>
+  </div>
+
+  <button type="submit" class="btn btn-success">Save</button>
+  <a href="/cars/" class="btn btn-secondary">Back</a>
+
+</form>
+
+{% endblock %}
